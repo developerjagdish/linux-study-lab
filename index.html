@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exam-focused Linux Operating System theory and practical tutor for VNSGU BCA Semester 5 course 501.">
+  <title>Linux 501 — Exam Command Center</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('linux501-theme');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme || (systemDark ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">$_</div>
+        <div><strong>LINUX 501</strong><span>Exam command center</span></div>
+      </div>
+      <div class="exam-chip"><span class="pulse"></span> VNSGU · SEM 5 · 25 MARKS</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="learn"><span>◫</span><span>Learn theory</span><b>4</b></button>
+        <button class="nav-item" data-view="commands"><span>&gt;_</span><span>Command vault</span><b id="commandCount">0</b></button>
+        <button class="nav-item" data-view="lab"><span>⚗</span><span>Practical lab</span><b id="labCount">0</b></button>
+        <button class="nav-item" data-view="questions"><span>?</span><span>Exam answers</span><b>PYQ</b></button>
+        <button class="nav-item" data-view="quiz"><span>✓</span><span>Mock test</span><b>25</b></button>
+        <button class="nav-item" data-view="revision"><span>⚡</span><span>Night-before</span></button>
+      </nav>
+      <div class="sidebar-progress">
+        <div class="progress-label"><span>Study progress</span><strong id="sideProgressLabel">0%</strong></div>
+        <div class="progress-track"><span id="sideProgressBar"></span></div>
+        <button class="text-button" id="resetProgress">Reset progress</button>
+      </div>
+      <p class="source-note">Built only from Course 501 syllabus + Oct 2025 and Mar 2026 papers.</p>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <label class="global-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search chmod, redirection, process…" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <div class="top-actions">
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch to dark theme">☾</button>
+          <button class="icon-button" id="bookmarkButton" aria-label="Show bookmarks" title="Bookmarks">★<span id="bookmarkCount">0</span></button>
+          <button class="focus-button" data-view-target="revision">Night-before mode</button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="view active" id="dashboard-view" data-view-panel="dashboard">
+          <div id="dashboardContent"></div>
+        </section>
+        <section class="view" id="learn-view" data-view-panel="learn">
+          <div class="page-heading"><div><span class="eyebrow">SYLLABUS COMPLETE</span><h1>Learn the theory</h1><p>Four exact units, rewritten as exam-ready notes and practical understanding.</p></div><div class="heading-stat"><strong>4</strong><span>units</span></div></div>
+          <div class="unit-tabs" id="unitTabs" role="tablist" aria-label="Syllabus units"></div>
+          <div id="learnContent"></div>
+        </section>
+        <section class="view" id="commands-view" data-view-panel="commands">
+          <div class="page-heading"><div><span class="eyebrow">SYNTAX → OPTIONS → EXAMPLES</span><h1>Command vault</h1><p>Every syllabus command with exam-relevant forms, traps, and practical examples.</p></div><div class="heading-stat"><strong id="commandHeadingCount">0</strong><span>commands</span></div></div>
+          <div class="filter-bar"><label><span>⌕</span><input id="commandSearch" type="search" placeholder="Filter commands or use cases"></label><div id="commandFilters" class="filter-pills"></div></div>
+          <div class="command-grid" id="commandGrid"></div>
+          <p class="empty-state hidden" id="commandEmpty">No matching command. Try a command name, option, or use case.</p>
+        </section>
+        <section class="view" id="lab-view" data-view-panel="lab">
+          <div class="page-heading"><div><span class="eyebrow">PLAYABLE PRACTICAL EXAM MODE</span><h1>Interactive Linux terminal lab</h1><p>Type commands in a safe Linux-like terminal, inspect real-looking output, use progressive hints, and pass each practical automatically. For unrestricted real Linux practice, double-click <code>open-linux-terminal.cmd</code> to launch the installed Ubuntu WSL terminal.</p></div><div class="heading-stat"><strong id="labHeadingCount">0</strong><span>tasks</span></div></div>
+          <div class="lab-layout"><div class="lab-list" id="labList"></div><aside class="lab-panel" id="labPanel"></aside></div>
+        </section>
+        <section class="view" id="questions-view" data-view-panel="questions">
+          <div class="page-heading"><div><span class="eyebrow">WRITE TO SCORE</span><h1>Exam answer bank</h1><p>Past-paper solutions and probable questions in 1, 4, 5, and 8-mark formats.</p></div><div class="heading-stat hot"><strong>2</strong><span>papers mined</span></div></div>
+          <div class="question-toolbar"><div class="filter-pills" id="questionFilters"></div><button class="outline-button" id="expandAnswers">Expand all answers</button></div>
+          <div id="questionList" class="question-list"></div>
+        </section>
+        <section class="view" id="quiz-view" data-view-panel="quiz">
+          <div id="quizContent"></div>
+        </section>
+        <section class="view" id="revision-view" data-view-panel="revision">
+          <div id="revisionContent"></div>
+        </section>
+        <section class="view" id="search-view" data-view-panel="search">
+          <div class="page-heading"><div><span class="eyebrow">GLOBAL SEARCH</span><h1>Search results</h1><p id="searchSummary">Find anything in the course.</p></div></div>
+          <div id="searchResults" class="search-results"></div>
+        </section>
+        <section class="view" id="bookmarks-view" data-view-panel="bookmarks">
+          <div class="page-heading"><div><span class="eyebrow">SAVED FOR REVISION</span><h1>Your bookmarks</h1><p>Important theory, commands, and answers you marked with a star.</p></div></div>
+          <div id="bookmarkResults" class="search-results"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <dialog class="command-dialog" id="commandDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" aria-label="Close command details">×</button>
+    <div id="commandDialogContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
